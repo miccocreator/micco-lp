@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ショート動画編集とAI広告制作。伝えたい想いを、届く動画に。micco Video Creative Studio">
+<title>micco | ショート動画編集・AI広告制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f5f0;--cream:#eeebe4;--ink:#242423;--muted:#76746f;--line:#dcd8d0;--taupe:#9a8f83;--dark:#252626}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--ivory);font-family:'DM Sans','Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.shell{width:min(1410px,calc(100% - 112px));margin:auto}
+.sitehead{height:100px;border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;flex-direction:column;gap:3px}
+.brand b{font-size:31px;letter-spacing:-.085em;font-weight:500;line-height:1}
+.brand small{font-size:8px;letter-spacing:.23em;color:var(--muted)}
+.navitems{display:flex;align-items:center;gap:44px;font-size:10px;letter-spacing:.2em;font-weight:600}
+.navitems a:not(.navcontact){transition:opacity .2s}
+.navitems a:hover{opacity:.55}
+.navcontact{border:1px solid #aaa59d;padding:15px 22px;letter-spacing:.16em}
+.intro{display:grid;grid-template-columns:1.03fr .97fr;min-height:600px;gap:6%;align-items:center;padding:88px 0 82px}
+.kicker{font-size:11px;letter-spacing:.25em;font-weight:500;display:flex;align-items:center;gap:15px;color:#716b63}
+.kicker:before{content:'';height:1px;width:35px;background:#8d857c}
+.intro h1{font-family:'Noto Serif JP',serif;font-size:clamp(40px,4.4vw,70px);line-height:1.62;font-weight:500;letter-spacing:-.085em;margin:38px 0 28px;white-space:nowrap}
+.intro p{font-size:13px;letter-spacing:.03em;line-height:2.4;color:#67635f;margin:0}
+.actions{display:flex;align-items:center;gap:32px;margin-top:38px}
+.cta{background:var(--dark);color:#fff;padding:19px 27px;min-height:58px;display:inline-flex;gap:38px;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.055em;transition:background .2s}
+.cta:hover{background:#55514c}
+.link{font-size:11px;padding:10px 0;border-bottom:1px solid var(--ink);letter-spacing:.07em}
+.hero-art{position:relative;min-height:515px;background:#d6cec2;overflow:hidden}
+.hero-art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 72% 22%,#fff9,transparent 28%),linear-gradient(145deg,#cfc6ba 0%,#a39d95 50%,#595c5d 100%)}
+.hero-art:after{content:'';position:absolute;top:-24%;left:43%;width:33%;height:150%;background:linear-gradient(90deg,#ffffff12,#f6e9d280,#ffffff15);transform:rotate(22deg);filter:blur(1px)}
+.art-panel{position:absolute;left:10%;top:15%;width:63%;height:75%;border:1px solid #fff7;background:linear-gradient(125deg,#4f50535c,#d9d3cb25);backdrop-filter:blur(3px);transform:rotate(-8deg);box-shadow:25px 32px 70px #25232130;overflow:hidden}
+.art-panel:before{content:'';position:absolute;width:74%;aspect-ratio:1;left:16%;top:12%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#f8f2e2,#c3b2a5 37%,#655f5d 69%,#353637);box-shadow:20px 35px 70px #0005}
+.art-panel:after{content:'CREATIVE / 001';position:absolute;bottom:26px;left:25px;color:#fff;letter-spacing:.3em;font-size:10px}
+.art-vertical{position:absolute;right:30px;top:28px;writing-mode:vertical-rl;color:#fff;letter-spacing:.26em;font-size:10px}
+.art-foot{position:absolute;bottom:26px;right:28px;color:white;font-size:10px;letter-spacing:.14em}
+.trustline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:20px}
+.trustline .small{font-size:10px;letter-spacing:.2em;color:#7b7670}
+.trustline .stat{font-size:12px;letter-spacing:.04em}
+.trustline strong{font-size:25px;font-weight:400;letter-spacing:-.05em;margin-right:9px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:98px 0 27px}
+.sectionhead .over{font-size:10px;letter-spacing:.25em;color:#92897e}
+.sectionhead h2{font-family:'Noto Serif JP',serif;font-size:clamp(24px,2.7vw,38px);font-weight:400;letter-spacing:-.05em;margin:12px 0 0}
+.sectionhead p{font-size:12px;color:var(--muted);margin:0 0 5px;line-height:1.8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{position:relative;min-height:410px;overflow:hidden;background:#b9b4ab;display:flex;flex-direction:column;justify-content:space-between;padding:29px;color:#fff;isolation:isolate}
+.tile::before,.tile::after{content:'';position:absolute;z-index:-2;inset:0}
+.tile.edit::before{background:radial-gradient(circle at 78% 37%,#e1d6c6 1%,transparent 38%),linear-gradient(135deg,#4c504e,#998d80 59%,#c1ada2)}
+.tile.ai::before{background:radial-gradient(circle at 66% 42%,#d9d1ca 4%,transparent 36%),linear-gradient(125deg,#393e42,#74797b 58%,#a6a5a1)}
+.tile::after{z-index:-1;background:linear-gradient(0deg,#171a1c90,transparent 50%)}
+.tile .artwork{position:absolute;z-index:-1;left:32%;top:12%;width:42%;height:61%;box-shadow:15px 20px 60px #0005;transform:rotate(-10deg);border:7px solid #f0ebe1;background:radial-gradient(circle at 65% 42%,#e7d4c5,#8e827a 45%,#403f3d 75%)}
+.tile.ai .artwork{border-color:#dddedc;transform:rotate(9deg);background:radial-gradient(ellipse at 40% 35%,#ede9e2,#a4a4a5 28%,#5e686d 56%,#292c35 86%)}
+.tile .num{font-size:11px;letter-spacing:.22em;position:relative}
+.tile .tilebottom{display:flex;align-items:end;justify-content:space-between;gap:16px}
+.tile h3{font-family:'Noto Serif JP',serif;font-size:30px;font-weight:400;letter-spacing:-.06em;margin:0 0 9px}
+.tile p{font-size:11px;letter-spacing:.07em;margin:0;color:#fffD}
+.arrow{width:42px;height:42px;flex:none;border:1px solid #fffa;display:grid;place-items:center;border-radius:100%;font-size:19px}
+.tile:hover .arrow{background:#fff;color:#333;transition:.2s}
+.disclaimer{font-size:11px;line-height:1.8;color:var(--muted);padding:28px 0 50px}
+.contact{background:#eae5dd;padding:45px 0 55px;margin-top:40px}
+.contact .shell{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.contact .ey{font-size:10px;letter-spacing:.25em;color:#777068}
+.contact h2{font-family:'Noto Serif JP',serif;font-size:27px;font-weight:400;margin:12px 0 0}
+.contact .cta{white-space:nowrap}
+.foot{display:flex;justify-content:space-between;padding:27px 0 40px;font-size:10px;letter-spacing:.13em;color:#837d75}
+.note{color:#82756b;font-size:10px;line-height:1.7;margin:12px 0 0}
+.mobilecta{display:none}
+@media(max-width:950px){.shell{width:min(100% - 48px,760px)}
+.intro{grid-template-columns:1fr;gap:45px;padding:65px 0 55px}
+.intro h1{font-size:clamp(38px,7vw,62px)}
+.hero-art{min-height:440px}
+.navitems{gap:20px}
+.navitems a:not(.navcontact){display:none}
+.sectionhead{margin-top:65px}
+.tile{min-height:350px}
+}
+@media(max-width:600px){.shell{width:calc(100% - 40px)}
+.sitehead{height:74px}
+.brand b{font-size:28px}
+.navcontact{padding:11px 13px;font-size:9px}
+.intro{padding:52px 0 40px;gap:37px}
+.kicker{font-size:9px;letter-spacing:.15em}
+.intro h1{font-size:clamp(32px,8.2vw,46px);line-height:1.62;margin:28px 0 24px}
+.intro p{font-size:12px;line-height:2.2}
+.actions{flex-wrap:wrap;gap:22px;margin-top:30px}
+.cta{padding:17px 18px;font-size:11px}
+.hero-art{min-height:370px}
+.art-panel{width:67%;height:72%}
+.trustline{gap:12px;padding:18px 0;flex-wrap:wrap}
+.trustline .small{font-size:9px}
+.trustline .stat{font-size:10px}
+.trustline strong{font-size:20px}
+.sectionhead{margin-top:65px;display:block}
+.sectionhead p{margin-top:13px}
+.tiles{grid-template-columns:1fr;gap:12px}
+.tile{min-height:340px;padding:24px}
+.tile h3{font-size:26px}
+.contact{padding:38px 0 90px}
+.contact .shell{display:block}
+.contact h2{font-size:25px;line-height:1.7}
+.contact .cta{margin-top:24px}
+.foot{padding-bottom:88px}
+.mobilecta{display:block;position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#f7f5f0ed;border-top:1px solid var(--line);backdrop-filter:blur(15px)}
+.mobilecta a{display:block;text-align:center;background:var(--ink);color:#fff;padding:14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+
+
+/* Warm luxe direction: cream, champagne, muted terracotta and warm espresso. */
+:root{--ivory:#fcf8f3;--cream:#f4ebe1;--ink:#342820;--muted:#806d61;--line:#e6d7c9;--taupe:#b68a74;--dark:#53382c}
+
+body{background:var(--ivory)}
+
+.sitehead{background:#fcf8f3}
+
+.navcontact{border-color:#c7a994}
+
+.kicker{color:#9b725d}
+.kicker:before{background:#bd9176}
+
+.intro p{color:#78665c}
+
+.cta{background:#694637;color:#fff9f3}
+.cta:hover{background:#8b5d49}
+
+.hero-art{background:#deba9c}
+
+.hero-art:before{background:radial-gradient(circle at 72% 22%,#fff6ddaf,transparent 31%),linear-gradient(145deg,#ead0b6 0%,#c99479 48%,#805c4e 100%)}
+
+.hero-art:after{background:linear-gradient(90deg,#fff1d312,#ffe2a88c,#fff5e515)}
+
+.art-panel{border-color:#fff8df8c;background:linear-gradient(125deg,#754e465c,#f9debc25);box-shadow:25px 32px 70px #53302638}
+
+.art-panel:before{background:radial-gradient(circle at 35% 30%,#fff4cf,#e2b68f 35%,#a56b59 65%,#5b3932);box-shadow:20px 35px 70px #532b3055}
+
+.sectionhead .over{color:#aa7e68}
+
+.tile.edit{background:#a47e70}
+.tile.ai{background:#996f60}
+
+.tile.edit::before{background:radial-gradient(circle at 78% 37%,#f7d5b5 1%,transparent 38%),linear-gradient(135deg,#674c43,#bc8b75 59%,#d9a88a)}
+
+.tile.ai::before{background:radial-gradient(circle at 66% 42%,#f8dfc3 4%,transparent 36%),linear-gradient(125deg,#5b4140,#a97d76 58%,#d5a894)}
+
+.tile.edit .artwork{border-color:#f6e6d8;background:radial-gradient(circle at 65% 42%,#ffe1bc,#c18f75 45%,#654d44 75%)}
+
+.tile.ai .artwork{border-color:#f1dfd1;background:radial-gradient(ellipse at 40% 35%,#fff0d4,#dfa98e 28%,#a66d65 56%,#573e41 86%)}
+
+.contact{background:#f0e0d1}
+.contact .ey{color:#a47562}
+.note{color:#8e7161}
+
+.foot{color:#a48978}
+
+@media(max-width:600px){.mobilecta{background:#fcf8f3ed}
+.mobilecta a{background:var(--dark)}
+}
+
+
+/* Full LP extensions */
+.section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sectionhead{margin:0 0 34px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#a47562;text-transform:uppercase}
+.lead{font-family:'Noto Serif JP',serif;font-size:clamp(23px,3vw,38px);line-height:1.8;font-weight:400;margin:20px 0}
+.bodycopy{color:#76645a;font-size:13px;line-height:2.3;max-width:680px}
+.worksgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.video-card{background:#f4ebe1;padding:12px 12px 18px}
+.video-frame{position:relative;overflow:hidden;aspect-ratio:9/16;background:#2f2420}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-card h3{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:400;margin:15px 4px 6px}
+.video-card p{font-size:10px;line-height:1.8;color:#8f7769;margin:0 4px;letter-spacing:.04em}
+.workcard{background:#f4ebe1}
+.workvisual{height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.workvisual .placeholder{font-family:'DM Sans',sans-serif;font-size:clamp(28px,3vw,44px);font-weight:300;letter-spacing:.12em;color:#fff9;text-align:center;line-height:1.3}
+.workvisual::after{content:'MICCO / CREATIVE FIELD';position:absolute;left:22px;bottom:17px;color:#fff;font-size:9px;letter-spacing:.18em}
+.workvisual.editing{background:linear-gradient(145deg,#b49a87,#745449 70%,#3d302d)}
+.workvisual.aigen{background:radial-gradient(circle at 70% 30%,#d6b69d,transparent 42%),linear-gradient(130deg,#634844,#ad7564)}
+.workmeta{display:flex;justify-content:space-between;gap:12px;padding:19px 22px 23px}
+.workmeta b{font-family:'Noto Serif JP',serif;font-weight:400;font-size:18px}
+.workmeta span{font-size:10px;letter-spacing:.1em;color:#8f7769}
+.smallnote{font-size:11px;line-height:2;color:#927968}
+.servicegrid,.strengthgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.servicebox,.strength{border:1px solid var(--line);padding:32px;background:#fffcf8}
+.servicebox .number,.strength .number{color:#a77f69;font-size:11px;letter-spacing:.2em}
+.servicebox h3,.strength h3{font-family:'Noto Serif JP',serif;font-size:24px;font-weight:400;margin:20px 0 12px}
+.servicebox p,.strength p{font-size:12px;line-height:2.2;color:#76645a}
+.servicebox ul{padding-left:18px;font-size:12px;line-height:2.3;color:#6e5b50}
+.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.step{border-top:1px solid #ad8c77;padding-top:16px}
+.step .number{color:#9a735e;font-size:12px}
+.step h3{font-size:14px;margin:18px 0 12px;font-weight:500}
+.step p{font-size:11px;color:#816b5d;line-height:2}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pricecard{background:#f1e5da;padding:34px}
+.pricecard:nth-child(2){background:#efe9e4}
+.pricecard h3{font-family:'Noto Serif JP',serif;font-weight:400;font-size:25px}
+.price{font-size:28px;margin:29px 0 10px;letter-spacing:.02em}
+.price small{font-size:12px}
+.pricecard p{font-size:12px;line-height:2;color:#76645a}
+.pricelist{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid #dfcdbf}.pricelist li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #dfcdbf;font-size:12px;color:#6f594d}.pricelist strong{font-weight:600;white-space:nowrap}.pricecard .source{display:inline-block;margin-top:18px;font-size:10px;letter-spacing:.08em;border-bottom:1px solid #98705d}.contactlinks{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}.contactlinks a{border:1px solid #cba995;padding:10px 13px;font-size:11px;letter-spacing:.06em;background:#fff8f2}.contactlinks a:hover{background:#6b4738;color:#fff}.foot a{border-bottom:1px solid currentColor}
+.paymentbox{margin-top:34px;border:1px solid var(--line);background:#fffaf5;padding:32px;display:grid;grid-template-columns:.75fr 1.25fr;gap:8%;align-items:start}.paymentbox h3{font-family:'Noto Serif JP',serif;font-size:25px;font-weight:400;margin:12px 0 0}.paymentcopy p{font-size:12px;line-height:2;color:#76645a;margin:0 0 10px}.paymentmethods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.paymentmethod{border-top:1px solid #b68a74;padding-top:12px}.paymentmethod b{display:block;font-size:12px;font-weight:500}.paymentmethod span{display:block;font-size:10px;color:#927968;line-height:1.7;margin-top:6px}.coconala-btn{display:inline-flex;align-items:center;gap:18px;background:var(--dark);color:#fff;padding:14px 18px;font-size:11px;letter-spacing:.04em}.coconala-btn:hover{background:#8b5d49}
+.aboutwrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:10%;align-items:center}
+.portrait{min-height:370px;background:linear-gradient(150deg,#e7cfb8,#b58974 60%,#6b4b41);display:flex;align-items:end;padding:25px;color:#fff;letter-spacing:.17em;font-size:11px}
+.aboutwrap h3{font-family:'Noto Serif JP',serif;font-size:30px;font-weight:400}
+.aboutwrap p{font-size:13px;line-height:2.45;color:#76645a}
+.faqitem{border-bottom:1px solid var(--line)}
+.faqitem:first-child{border-top:1px solid var(--line)}
+.faqitem summary{cursor:pointer;padding:23px 0;font-size:13px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faqitem summary:after{content:'+';font-size:20px;color:#a07f70}
+.faqitem[open] summary:after{content:'−'}
+.faqitem p{font-size:12px;color:#806d61;line-height:2.2;margin:0 0 22px;max-width:740px}
+.contactpanel{background:#f0e0d1;padding:66px 0}
+.contactlayout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+.contactpanel h2{font-family:'Noto Serif JP',serif;font-size:clamp(27px,3vw,43px);font-weight:400;line-height:1.65}
+.contactpanel p{color:#806b5e;font-size:12px;line-height:2.2}
+.formdemo{background:#fffaf5;padding:28px;display:grid;gap:14px}
+.formdemo label{display:grid;gap:6px;color:#6a5145;font-size:11px}
+.formdemo input,.formdemo select,.formdemo textarea{width:100%;border:1px solid #e3d3c7;border-radius:0;background:#fff;padding:13px;font:inherit;color:#352820;outline-color:#af7a5d}
+.formdemo textarea{min-height:100px;resize:vertical}
+.formdemo button{width:100%;border:0;cursor:pointer}
+.formdemo .smallnote{margin:0}
+.sectiontag{font-size:10px;letter-spacing:.18em;color:#a17d68}
+.sectionanchor{scroll-margin-top:26px}
+.foot{background:var(--ivory)}
+
+@media(max-width:900px){.workflow{grid-template-columns:repeat(3,1fr)}
+.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pricing{grid-template-columns:1fr}
+.contactlayout{gap:5%}
+.aboutwrap{gap:5%}
+}
+@media(max-width:650px){.section{padding:62px 0}
+.worksgrid,.servicegrid,.strengthgrid,.pricing,.contactlayout,.aboutwrap{grid-template-columns:1fr}
+.video-grid{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}
+.paymentbox{grid-template-columns:1fr;gap:24px;padding:24px}.paymentmethods{grid-template-columns:1fr}
+.workvisual{height:240px}
+.workflow{grid-template-columns:repeat(2,1fr)}
+.servicebox,.strength,.pricecard{padding:25px}
+.portrait{min-height:260px}
+.aboutwrap{gap:24px}
+.contactpanel{padding:55px 0 100px}
+.formdemo{padding:22px}
+.intro h1{white-space:normal}
+}
+
+.hero-art{background-image:linear-gradient(120deg,#4b2e2570,#b67b5a18),url('assets/hero-studio.png');background-size:cover;background-position:center}
+.hero-art:before{background:linear-gradient(125deg,#2c19172e,transparent 58%)}
+.hero-art:after{display:none}
+.art-panel{display:none}
+.art-vertical,.art-foot{text-shadow:0 1px 12px #2b1719}
+.workvisual.editing{background-image:linear-gradient(145deg,#633d3488,#2d211fc4),url('assets/hero-studio.png');background-size:cover;background-position:31% center}
+.workvisual.aigen{background-image:linear-gradient(145deg,#8e5f4a42,#3b2526c4),url('assets/hero-studio.png');background-size:cover;background-position:76% center}
+.portrait{background-image:linear-gradient(150deg,#7a4d3a66,#2f201fd1),url('assets/hero-studio.png');background-size:cover;background-position:18% center}
+.formdemo input:focus,.formdemo select:focus,.formdemo textarea:focus{border-color:#9b6b54;box-shadow:0 0 0 3px #c58b6b1a}
+.privacycheck{display:flex!important;align-items:start;gap:9px!important;line-height:1.7}
+.privacycheck input{width:auto!important;margin-top:3px}
+.success{color:#6f4a38;font-weight:500}
+
+</style>
+</head>
+<body>
+<header class="sitehead">
+<div class="shell nav">
+<a class="brand" href="#top">
+<b>micco.</b>
+<small>VIDEO CREATIVE STUDIO</small>
+</a>
+<nav class="navitems" aria-label="メインナビゲーション">
+<a href="#portfolio">WORKS</a>
+<a href="#services-detail">SERVICES</a>
+<a href="#about">ABOUT</a>
+<a href="#contact" class="navcontact">CONTACT ↗</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<div class="shell">
+<section class="intro" aria-label="ファーストビュー">
+<div>
+<div class="kicker">SHORT VIDEO & AI CREATIVE</div>
+<h1>伝えたい想いを、<br>届く動画に。</h1>
+<p>ショート動画編集から、AIを活用した広告クリエイティブまで。<br>商品やサービスの魅力を丁寧に引き出し、<br>心に残る映像表現をかたちにします。</p>
+<div class="actions">
+<a class="cta" href="#contact">制作について相談する <span aria-hidden="true">↗</span>
+</a>
+<a class="link" href="#portfolio">制作実績を見る &nbsp;↘</a>
+</div>
+</div>
+<div class="hero-art" role="img" aria-label="暖かな光の映像制作スタジオ">
+<div class="art-panel">
+</div>
+<div class="art-vertical">VISUAL STORYTELLING</div>
+<div class="art-foot">MICCO / MOTION & IMAGINATION</div>
+</div>
+</section>
+<div class="trustline">
+<div class="small">CREATIVE PARTNER FOR BRANDS</div>
+<div class="stat">
+<strong>500+</strong> SHORT VIDEOS PRODUCED</div>
+<div class="stat">EDITING &nbsp; / &nbsp; AI CREATIVE</div>
+</div>
+<section id="works">
+<div class="sectionhead">
+<div>
+<span class="over">01 / WHAT WE CREATE</span>
+<h2>ふたつの表現で、魅力を届ける。</h2>
+</div>
+<p>目的や世界観に合わせて、最適なクリエイティブを。</p>
+</div>
+<div class="tiles">
+<a href="#services-detail" class="tile edit" aria-label="ショート動画編集の詳細へ">
+<div class="artwork" aria-hidden="true">
+</div>
+<span class="num">01 &nbsp; / &nbsp; SHORT VIDEO EDITING</span>
+<div class="tilebottom">
+<div>
+<h3>ショート動画編集</h3>
+<p>SNS運用 / 商品紹介 / PR動画</p>
+</div>
+<span class="arrow" aria-hidden="true">↗</span>
+</div>
+</a>
+<a href="#services-detail" class="tile ai" aria-label="AI広告制作の詳細へ">
+<div class="artwork" aria-hidden="true">
+</div>
+<span class="num">02 &nbsp; / &nbsp; AI AD CREATIVE</span>
+<div class="tilebottom">
+<div>
+<h3>AI広告制作</h3>
+<p>AI映像 / ブランド・広告クリエイティブ</p>
+</div>
+<span class="arrow" aria-hidden="true">↗</span>
+</div>
+</a>
+</div>
+<p class="disclaimer">ショート動画編集とAI映像を組み合わせ、ブランドの目的や世界観に合う表現をご提案します。</p>
+</section>
+<section class="section sectionanchor" id="portfolio">
+<div class="sectionhead">
+<div>
+<span class="over">02 / SELECTED WORKS</span>
+<h2>映像で伝える、私の仕事。</h2>
+</div>
+<p>ブランドの魅力を、短く、深く、印象的に。</p>
+</div>
+<p class="smallnote">トークリール編集から、企画・構成・AI素材生成を含む広告制作まで対応。AI作品4本は、人物・背景を含む映像素材をすべてAIで生成しています。</p>
+<div class="worksgrid">
+<article class="workcard">
+<div class="workvisual editing">
+<div class="placeholder">SHORT<br>VIDEO</div>
+</div>
+<div class="workmeta">
+<b>ショート動画制作</b>
+<span>EDITING / SNS</span>
+</div>
+</article>
+<article class="workcard">
+<div class="workvisual aigen">
+<div class="placeholder">AI AD<br>CREATIVE</div>
+</div>
+<div class="workmeta">
+<b>AI広告クリエイティブ</b>
+<span>AI / ADVERTISING</span>
+</div>
+</article>
+</div>
+<div class="video-grid" aria-label="動画制作事例">
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/YEpsY9EhDgc" title="AI生成アフレコリール 制作事例1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>AI生成アフレコリール 01</h3>
+<p>企画・構成｜AI素材生成｜アフレコ・音声調整｜テロップ｜BGM・効果音｜動画編集</p>
+</article>
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/BJrJ3JHNW64" title="AI生成アフレコリール 制作事例2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>AI生成アフレコリール 02</h3>
+<p>企画・構成｜AI素材生成｜アフレコ・音声調整｜テロップ｜BGM・効果音｜動画編集</p>
+</article>
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/CNlfDJhB4dE" title="AI生成UGC風広告 制作事例" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>AI生成 UGC風広告</h3>
+<p>親しみやすさとリアルな使用感を意識した広告表現<br>企画・構成｜AI素材生成｜テロップ｜BGM・効果音｜色調整｜動画編集</p>
+</article>
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/oY1_R6hiCpY" title="AI生成ドラマ風広告 制作事例" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>AI生成 ドラマ風広告</h3>
+<p>ストーリーと感情の動きを意識した全編AI広告<br>企画・構成｜AI素材生成｜テロップ｜BGM・効果音｜色調整｜動画編集</p>
+</article>
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/d5ZUDy21Glc" title="トークリール編集 制作事例1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>トークリール編集 01</h3>
+<p>カット編集｜テロップ｜テンポ調整｜BGM・効果音｜縦型動画編集</p>
+</article>
+<article class="video-card">
+<div class="video-frame"><iframe src="https://www.youtube.com/embed/6vlj_tDQDj0" title="トークリール編集 制作事例2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<h3>トークリール編集 02</h3>
+<p>カット編集｜テロップ｜テンポ調整｜BGM・効果音｜縦型動画編集</p>
+</article>
+</div>
+<p class="smallnote">守秘義務を大切にし、公開可能な制作事例はお問い合わせ時に個別でご案内しています。</p>
+</section>
+<section class="section sectionanchor" id="services-detail">
+<span class="eyebrow">03 / SERVICES</span>
+<h2 class="lead">目的に合わせて、<br>表現のかたちを選ぶ。</h2>
+<div class="servicegrid">
+<article class="servicebox">
+<div class="number">01 — SHORT VIDEO EDITING</div>
+<h3>ショート動画編集</h3>
+<p>トーク動画や商品紹介、SNS運用向けの縦型動画を制作。伝わりやすい構成とテンポ、テロップや演出まで丁寧に整えます。</p>
+<ul>
+<li>Instagramリール・TikTok・YouTube Shorts</li>
+<li>トーク動画・インタビュー</li>
+<li>商品PR・サービス紹介</li>
+<li>台本・構成制作、継続制作</li>
+</ul>
+</article>
+<article class="servicebox">
+<div class="number">02 — AI AD CREATIVE</div>
+<h3>AI広告制作</h3>
+<p>AIで生成した映像と編集技術を組み合わせ、撮影だけでは表現が難しいアイデアを形に。ブランドの世界観に合わせた広告クリエイティブを提案します。</p>
+<ul>
+<li>AI生成映像・広告クリエイティブ</li>
+<li>商品・ブランドPR映像</li>
+<li>企画・台本・構成制作</li>
+<li>実写素材とAI映像の組み合わせ</li>
+</ul>
+</article>
+</div>
+</section>
+<section class="section sectionanchor" id="strengths">
+<span class="eyebrow">04 / WHY MICCO</span>
+<h2 class="lead">制作の先にある、<br>「伝わる」を考える。</h2>
+<div class="strengthgrid">
+<article class="strength">
+<span class="number">01 / EXPERIENCE</span>
+<h3>500本以上の制作経験</h3>
+<p>トーク動画からPR動画まで、さまざまなショート動画の編集に携わってきました。</p>
+</article>
+<article class="strength">
+<span class="number">02 / STORY</span>
+<h3>構成から仕上げまで</h3>
+<p>素材をつなぐだけでなく、伝えたいことが届く順番や見せ方まで考えます。</p>
+</article>
+<article class="strength">
+<span class="number">03 / CREATIVE</span>
+<h3>AIで広がる表現</h3>
+<p>従来の編集技術にAI生成映像を組み合わせ、目的に合う表現を探ります。</p>
+</article>
+<article class="strength">
+<span class="number">04 / PARTNERSHIP</span>
+<h3>継続的な制作にも対応</h3>
+<p>単発のご依頼はもちろん、定期的なSNS動画や複数本の制作もご相談いただけます。</p>
+</article>
+</div>
+</section>
+<section class="section sectionanchor" id="workflow">
+<span class="eyebrow">05 / WORKFLOW</span>
+<h2 class="lead">ご相談から、納品まで。</h2>
+<div class="workflow">
+<div class="step">
+<span class="number">01</span>
+<h3>お問い合わせ</h3>
+<p>用途やご希望、参考動画をお聞かせください。</p>
+</div>
+<div class="step">
+<span class="number">02</span>
+<h3>ヒアリング・見積</h3>
+<p>尺・本数・納期・制作範囲を整理します。</p>
+</div>
+<div class="step">
+<span class="number">03</span>
+<h3>制作</h3>
+<p>素材受領後、構成・編集・AI生成を進めます。</p>
+</div>
+<div class="step">
+<span class="number">04</span>
+<h3>確認・修正</h3>
+<p>初稿をご確認いただき、必要な調整を行います。</p>
+</div>
+<div class="step">
+<span class="number">05</span>
+<h3>納品</h3>
+<p>ご希望の形式に合わせてお渡しします。</p>
+</div>
+</div>
+</section>
+<section class="section sectionanchor" id="pricing">
+<span class="eyebrow">06 / PRICING</span>
+<h2 class="lead">ご要望に合わせた、<br>制作プランをご提案。</h2>
+<div class="pricing">
+<div class="pricecard">
+<span class="sectiontag">SHORT VIDEO EDITING</span>
+<h3>ショート動画編集</h3>
+<div class="price">¥4,500 <small>〜 / 60秒以内・1本</small>
+</div>
+<p>素材を送るだけで、カットから演出まで一貫して対応します。修正2回まで無料。</p>
+<ul class="pricelist"><li><span>60秒まで</span><strong>¥4,500</strong></li><li><span>90秒まで</span><strong>¥5,000</strong></li><li><span>以降30秒ごと</span><strong>＋¥1,000</strong></li><li><span>10本セット</span><strong>¥40,000</strong></li></ul>
+<a class="source" href="https://coconala.com/services/3170046" target="_blank" rel="noopener">ココナラで詳細を見る ↗</a>
+</div>
+<div class="pricecard">
+<span class="sectiontag">SNS AD / PRODUCT PR</span>
+<h3>SNS広告・商品PR</h3>
+<div class="price">¥5,000 <small>〜 / 15秒</small></div>
+<p>支給素材を活かした広告動画。商品撮影やAIによる素材生成も追加できます。修正2回まで無料。</p>
+<ul class="pricelist"><li><span>15秒まで</span><strong>¥5,000</strong></li><li><span>30秒まで</span><strong>¥6,000</strong></li><li><span>60秒まで</span><strong>¥8,000</strong></li><li><span>以降30秒ごと</span><strong>＋¥2,000</strong></li></ul>
+<a class="source" href="https://coconala.com/services/4462569" target="_blank" rel="noopener">ココナラで詳細を見る ↗</a>
+</div>
+<div class="pricecard">
+<span class="sectiontag">FULL AI AD CREATIVE</span>
+<h3>全編AI広告制作</h3>
+<div class="price">¥10,000 <small>〜 / 15秒</small></div>
+<p>撮影不要。企画からAI映像生成、編集まで一貫して制作します。</p>
+<ul class="pricelist"><li><span>15秒まで</span><strong>¥10,000</strong></li><li><span>30秒まで</span><strong>¥20,000</strong></li><li><span>60秒まで</span><strong>¥35,000</strong></li><li><span>人物トーク・15秒</span><strong>¥25,000〜</strong></li></ul>
+<a class="source" href="https://coconala.com/services/4462507" target="_blank" rel="noopener">ココナラで詳細を見る ↗</a>
+</div>
+</div>
+<p class="smallnote">※ 表示価格はココナラ掲載内容に合わせた税込価格です。台本制作、撮影、AI生成追加、複雑な演出などは別途お見積もりします。</p>
+<div class="paymentbox" id="payment"><div><span class="eyebrow">PAYMENT</span><h3>お支払い方法について</h3></div><div class="paymentcopy"><p>直接のお取引では、銀行振込にて承っております。法人のお客様は、請求書払い（納品後のお支払い）にも対応可能です。</p><div class="paymentmethods"><div class="paymentmethod"><b>銀行振込</b><span>個人・法人のお客様<br>直接取引に対応</span></div><div class="paymentmethod"><b>請求書払い</b><span>法人のお客様<br>納品後のお支払いに対応</span></div><div class="paymentmethod"><b>クレジットカード</b><span>ココナラ経由で<br>お支払いいただけます</span></div></div><p>クレジットカード決済をご希望の場合は、ココナラの各サービスページからご相談ください。</p><p class="smallnote">※ ココナラ経由のお取引には、ココナラ所定のサービス手数料が発生します。そのため、直接取引の場合とお支払い総額が異なることがあります。</p><a class="coconala-btn" href="https://coconala.com/services/3170046" target="_blank" rel="noopener">ココナラから相談する <span aria-hidden="true">↗</span></a><p class="smallnote">※ お支払い条件は、ご依頼内容やお取引状況に応じて個別にご案内します。</p></div></div>
+</section>
+<section class="section sectionanchor" id="about">
+<span class="eyebrow">07 / ABOUT</span>
+<div class="aboutwrap">
+<div class="portrait">
+<span>MICCO / VIDEO CREATOR</span>
+</div>
+<div>
+<h3>はじめまして、<br>動画クリエイターのmiccoです。</h3>
+<p>ショート動画編集を中心に、SNS向けコンテンツや広告クリエイティブを制作しています。</p>
+<p>これまでに500本以上のショート動画を制作。現在はAIを活用した映像表現にも取り組み、クリエイティブの可能性を広げています。</p>
+<p>大切にしているのは、見栄えの良さだけでなく、伝えたい魅力がきちんと届くこと。一つひとつのご依頼に丁寧に向き合います。</p>
+</div>
+</div>
+</section>
+<section class="section sectionanchor" id="faq">
+<span class="eyebrow">08 / FAQ</span>
+<h2 class="lead">よくあるご質問。</h2>
+<details class="faqitem">
+<summary>Q. 動画1本から依頼できますか？</summary>
+<p>はい。単発の制作から、複数本・継続案件まで対応しています。</p>
+</details>
+<details class="faqitem">
+<summary>Q. 台本や構成からお願いできますか？</summary>
+<p>はい。企画・構成・台本制作も内容に応じてお見積もりいたします。</p>
+</details>
+<details class="faqitem">
+<summary>Q. 納期はどれくらいですか？</summary>
+<p>通常のショート動画編集は、必要な素材が揃ってから3〜4日程度が目安です。制作内容や稼働状況により異なります。</p>
+</details>
+<details class="faqitem">
+<summary>Q. 商品写真だけでAI広告を制作できますか？</summary>
+<p>内容によっては可能です。素材や商品表現の条件を確認したうえで、実現方法をご提案します。</p>
+</details>
+<details class="faqitem">
+<summary>Q. 継続的なSNS運用向け制作も相談できますか？</summary>
+<p>はい。定期制作の本数や納品間隔も含めてご相談ください。</p>
+</details>
+</section>
+</div>
+<section class="contactpanel sectionanchor" id="contact">
+<div class="shell contactlayout">
+<div>
+<span class="eyebrow">09 / CONTACT</span>
+<h2>あなたのアイデアを、<br>動画に。</h2>
+<p>「こんな動画は作れる？」「費用感を知りたい」<br>そんな段階からでも、気軽にご相談ください。</p>
+<p class="smallnote">内容を確認後、通常2営業日以内を目安にご連絡します。</p>
+<div class="contactlinks"><a href="mailto:micco.creator@gmail.com">EMAIL ↗</a><a href="https://x.com/micco_creator" target="_blank" rel="noopener">X / @micco_creator ↗</a></div>
+</div>
+<form class="formdemo" id="contactform">
+<label>お名前・企業名<input type="text" name="company" autocomplete="organization" placeholder="例：株式会社〇〇 / ご担当者さま" required>
+</label>
+<label>メールアドレス<input type="email" name="email" autocomplete="email" placeholder="example@company.jp" required>
+</label>
+<label>ご相談内容<select name="service">
+<option>ショート動画編集</option>
+<option>AI広告制作</option>
+<option>両方相談したい</option>
+<option>その他</option>
+</select>
+</label>
+<label>メッセージ<textarea name="message" placeholder="制作したい動画の内容や本数、ご希望の納期など" required>
+</textarea>
+</label>
+<label class="privacycheck"><input type="checkbox" required><span>入力内容をお問い合わせ対応のために利用することに同意します。</span></label>
+<button class="cta" type="submit">問い合わせ内容をメールで作成 <span aria-hidden="true">↗</span>
+</button>
+<p class="smallnote" id="formstatus" role="status">入力後、メールアプリが開きます。内容をご確認のうえ送信してください。</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="shell foot">
+<span>© micco. VIDEO CREATIVE STUDIO</span>
+<span><a href="mailto:micco.creator@gmail.com">EMAIL</a> &nbsp; / &nbsp; <a href="https://x.com/micco_creator" target="_blank" rel="noopener">X @micco_creator</a></span>
+</footer>
+<div class="mobilecta">
+<a href="#contact">制作について相談する ↗</a>
+</div>
+<script>document.getElementById('contactform').addEventListener('submit',function(e){e.preventDefault();const f=new FormData(this);const subject=encodeURIComponent('【制作相談】'+f.get('service'));const body=encodeURIComponent('お名前・企業名：'+f.get('company')+'\nメールアドレス：'+f.get('email')+'\nご相談内容：'+f.get('service')+'\n\nメッセージ：\n'+f.get('message'));const status=document.getElementById('formstatus');status.textContent='メールアプリを開いています。内容をご確認のうえ送信してください。';status.classList.add('success');window.location.href='mailto:micco.creator@gmail.com?subject='+subject+'&body='+body;}
+);</script>
+</body>
+</html>
+
+
+
